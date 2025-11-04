@@ -1,0 +1,379 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0015 0%, #1a0033 50%, #0a0015 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+/* Canvas */
+#fireworksCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* Unified Control Panel */
+.unified-control-panel {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: linear-gradient(135deg, rgba(20, 20, 40, 0.95), rgba(40, 20, 60, 0.95));
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 165, 0, 0.6);
+    box-shadow: 0 8px 32px rgba(255, 140, 0, 0.4);
+    backdrop-filter: blur(15px);
+    max-width: 800px;
+    width: 95%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.panel-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    white-space: nowrap;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #51cf66 0%, #2f9e44 100%);
+    color: white;
+}
+
+.btn.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(81, 207, 102, 0.5);
+}
+
+.btn.primary.active {
+    background: linear-gradient(135deg, #ffd43b 0%, #fab005 100%);
+    color: #000;
+}
+
+.btn.secondary {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c92a63 100%);
+    color: white;
+}
+
+.btn.secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 157, 0.5);
+}
+
+.btn.secondary.recording {
+    background: linear-gradient(135deg, #fa5252 0%, #c92a2a 100%);
+    animation: pulse 1s infinite;
+}
+
+.btn.danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+    color: white;
+}
+
+.btn.danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 107, 107, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 3px 10px rgba(250, 82, 82, 0.5); }
+    50% { box-shadow: 0 3px 15px rgba(250, 82, 82, 0.9); }
+}
+
+#photoUploader, #musicUploader {
+    display: none;
+}
+
+.upload-btn, .music-btn {
+    background: linear-gradient(135deg, #ff9933 0%, #ff6600 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.3s ease;
+    border: none;
+    white-space: nowrap;
+}
+
+.music-btn {
+    background: linear-gradient(135deg, #9c88ff 0%, #6c5ce7 100%);
+}
+
+.upload-btn:hover, .music-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 153, 51, 0.5);
+}
+
+.upload-icon, .music-icon {
+    font-size: 12px;
+}
+
+.upload-text, .music-text {
+    font-size: 10px;
+}
+
+.status-text {
+    font-size: 8px;
+    color: #ffd700;
+    margin-left: 5px;
+}
+
+#customMessage {
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 165, 0, 0.5);
+    border-radius: 8px;
+    background: rgba(30, 30, 50, 0.8);
+    color: white;
+    font-size: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    outline: none;
+    width: 150px;
+}
+
+#customMessage:focus {
+    border-color: rgba(255, 165, 0, 1);
+}
+
+#customMessage::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.message-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff9933 0%, #ff6600 100%);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.message-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(255, 153, 51, 0.5);
+}
+
+.stats {
+    font-size: 8px;
+    color: #95a5a6;
+    display: flex;
+    gap: 10px;
+}
+
+/* Decorative Diyas - All Around Screen */
+.diya-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.diya-top {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 60px;
+}
+
+.diya-bottom {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 60px;
+}
+
+.diya-left {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.diya-right {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.diya {
+    font-size: 35px;
+    animation: flicker 2s infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.9));
+}
+
+@keyframes flicker {
+    0%, 100% { 
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.8));
+    }
+    50% { 
+        opacity: 0.8;
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 20px rgba(255, 165, 0, 1));
+    }
+}
+
+/* Festival Text Display */
+.festival-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-weight: bold;
+    color: #ff9933;
+    text-shadow: 
+        0 0 20px rgba(255, 153, 51, 1),
+        0 0 40px rgba(255, 140, 0, 0.8),
+        0 0 60px rgba(255, 165, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    white-space: nowrap;
+}
+
+.festival-text.show {
+    animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    20% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    80% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+}
+
+/* Screen Share Warning */
+.screen-share-warning {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 100;
+    border: 2px solid #ff6b6b;
+    font-size: 18px;
+    color: #ff6b6b;
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .top-control-panel {
+        min-width: 300px;
+        padding: 15px 20px;
+    }
+    
+    .panel-title {
+        font-size: 16px;
+    }
+    
+    .control-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .btn {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+    
+    .upload-panel {
+        max-width: 350px;
+        width: 95%;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+    
+    .panel-title-main {
+        font-size: 16px;
+    }
+    
+    .message-input-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    #customMessage {
+        width: 100%;
+    }
+    
+    .diya-container {
+        left: 10px;
+        gap: 15px;
+    }
+    
+    .diya {
+        font-size: 30px;
+    }
+    
+    .festival-text {
+        font-size: 40px;
+    }
+}
